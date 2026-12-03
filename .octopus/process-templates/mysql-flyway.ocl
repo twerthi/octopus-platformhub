@@ -124,7 +124,7 @@ step "mysql-create-database-if-not-exists" {
             createPort = "#{ProcessTemplate.Database.Server.Port}"
             createUsername = "#{ProcessTemplate.Database.Authentication.User.Name}"
             createUserPassword = "#{ProcessTemplate.Database.Authentication.User.Password}"
-            createUseSSL = "False"
+            createUseSSL = "True"
             mySqlAuthenticationMethod = "usernamepassword"
             Octopus.Action.RunOnServer = "true"
             Octopus.Action.Script.ScriptBody = <<-EOT
