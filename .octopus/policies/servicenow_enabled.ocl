@@ -5,7 +5,15 @@ conditions {
     rego = <<-EOT
             package servicenow_enabled
             
-            default result := {"allowed": true}
+            default result := {
+                "allowed": false,
+                "reason": "ServiceNow change control must be enabled on this project and environment."
+            }
+            
+            result := {"allowed": true} if {
+                input.Project.IsChangeControlled == true
+                input.Environment.IsChangeControlled == true
+            }
             EOT
 }
 
