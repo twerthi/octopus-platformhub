@@ -7,12 +7,11 @@ conditions {
             
             default result := {
                 "allowed": false,
-                "reason": "ServiceNow change control must be enabled on this project and environment."
+                "reason": "Change control (ServiceNow/JSM) or deployment approval must be enabled for this deployment."
             }
             
             result := {"allowed": true} if {
-                input.Project.IsChangeControlled == true
-                input.Environment.IsChangeControlled == true
+                input.RequiresApproval == true
             }
             EOT
 }
