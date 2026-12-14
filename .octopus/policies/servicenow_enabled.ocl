@@ -20,6 +20,10 @@ scope {
     rego = <<-EOT
             package servicenow_enabled
             
-            default evaluate := true
+            default evaluate := false
+            
+            evaluate if {
+                input.Environment.Name == "Production"
+            }
             EOT
 }
